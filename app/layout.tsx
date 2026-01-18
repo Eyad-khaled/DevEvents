@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import LightRays from "@/components/LightRays";
+import NavBar from "@/components/NavBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +27,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+        className={`min-h-screen ${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+          <NavBar/>
+
+        <div className="absolute inset-0 z-[-1] min-h-screen">
+
+          <LightRays
+            raysColor="#5dfeca"
+            className="custom-rays"
+            />
+        </div>
+        <main>
+          {children}
+        </main>
       </body>
     </html>
   );
